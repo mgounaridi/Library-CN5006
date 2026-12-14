@@ -1,0 +1,331 @@
+/**
+ * Στυλ της εφαρμογής Δημοτικής Βιβλιοθήκης
+ * Mobile-first προσέγγιση: πρώτα κανόνες για κινητά (360px+)
+ * και στη συνέχεια για tablet και desktop μέσω media queries.
+ * Εργασία CN5006 Μαρία Ιουλία Γουναρίδη/ΑΜ:3238617
+ */
+
+/* Χρωματική παλέτα */
+:root {
+    --lib-accent: #881337;
+    /* Κύριο χρώμα (μπάρα, κύρια κουμπιά) */
+    --lib-accent-dark: #640d27;
+    /* Hover κατάσταση κουμπιών */
+    --lib-bg: #dddddd;
+    /* Φόντο σελίδας */
+    --lib-border: #b6b4b4;
+    /* Γκρι περίγραμμα */
+    --lib-surface: #ffffff;
+    /* Λευκό φόντο για κάρτες, φόρμες και υποσέλιδο */
+    --lib-text: #111827;
+    /* Κύριο χρώμα κειμένου */
+    --lib-muted: #525866;
+    /* Δευτερεύον χρώμα κειμένου */
+}
+
+/* 1. Βασικοί κανόνες για κινητά (360px+) */
+html,
+body {
+    overflow-x: clip;
+    color: var(--lib-text);
+    background-color: var(--lib-bg);
+}
+
+/* Σταθερή μπάρα πλοήγησης στην κορυφή */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+}
+
+/* Κουμπιά και πεδία φιλικά στην αφή (44px) */
+.btn,
+.form-control,
+.form-select {
+    min-height: 44px;
+    border-radius: 8px;
+}
+
+.form-control,
+.form-select {
+    border-color: var(--lib-border);
+    background-color: var(--lib-surface);
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--lib-accent);
+    box-shadow: 0 0 0 0.2rem rgba(136, 19, 55, 0.18);
+}
+
+/* Προσαρμογή των κουμπιών του Bootstrap */
+.btn-primary {
+    font-weight: 600;
+    --bs-btn-color: #ffffff;
+    --bs-btn-bg: var(--lib-accent);
+    --bs-btn-border-color: var(--lib-accent);
+    --bs-btn-hover-color: #ffffff;
+    --bs-btn-hover-bg: var(--lib-accent-dark);
+    --bs-btn-hover-border-color: var(--lib-accent-dark);
+    --bs-btn-active-color: #ffffff;
+    --bs-btn-active-bg: var(--lib-accent-dark);
+    --bs-btn-active-border-color: var(--lib-accent-dark);
+}
+
+.btn-outline-primary {
+    font-weight: 600;
+    --bs-btn-color: var(--lib-accent);
+    --bs-btn-border-color: var(--lib-accent);
+    --bs-btn-hover-color: #ffffff;
+    --bs-btn-hover-bg: var(--lib-accent);
+    --bs-btn-hover-border-color: var(--lib-accent);
+    --bs-btn-active-color: #ffffff;
+    --bs-btn-active-bg: var(--lib-accent-dark);
+}
+
+/* Χρώμα για links */
+a:not(.btn):not(.nav-link):not(.navbar-brand) {
+    color: var(--lib-accent);
+    text-underline-offset: 3px;
+}
+
+a:not(.btn):not(.nav-link):not(.navbar-brand):hover {
+    color: var(--lib-accent-dark);
+}
+
+/* Μπάρα πλοήγησης */
+.lib-navbar {
+    background-color: var(--lib-accent);
+    border-bottom: 1px solid var(--lib-accent-dark);
+    box-shadow: 0 2px 10px rgba(17, 24, 39, 0.12);
+}
+
+.lib-navbar .navbar-brand {
+    color: #ffffff !important;
+    font-weight: 700;
+}
+
+.lib-navbar .navbar-nav {
+    margin-top: 0.75rem;
+    border-top: 1px solid #ffffff;
+}
+
+.lib-navbar span.nav-link {
+    color: #ffffff !important;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+}
+
+/* Σύνδεσμοι πλοήγησης (λίστα στο hamburger για κινητά) */
+.lib-navbar a.nav-link {
+    color: #ffffff !important;
+    font-weight: 500;
+    padding: 0.75rem 0.5rem !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.lib-navbar .nav-item:last-child a.nav-link {
+    border-bottom: none;
+}
+
+.lib-navbar a.nav-link:hover,
+.lib-navbar a.nav-link:focus {
+    background-color: rgba(255, 255, 255, 0.4);
+    color: #ffffff !important;
+}
+
+/* Κουμπί hamburger */
+.lib-navbar .navbar-toggler {
+    border: 1px solid #ffffff;
+    border-radius: 8px;
+    transition: background-color 0.2s ease;
+}
+
+.lib-navbar .navbar-toggler:hover,
+.lib-navbar .navbar-toggler:focus {
+    background-color: #ffffff;
+    box-shadow: none;
+}
+
+.lib-navbar .navbar-toggler:hover .navbar-toggler-icon,
+.lib-navbar .navbar-toggler:focus .navbar-toggler-icon {
+    filter: invert(1);
+}
+
+.navbar-logo {
+    height: 32px;
+    width: auto;
+    border-radius: 6px;
+}
+
+/* Split-Box διάταξη */
+.split-box {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--lib-surface);
+    color: var(--lib-text);
+    border: 1px solid var(--lib-border);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(17, 24, 39, 0.04);
+}
+
+.split-illustration {
+    position: relative;
+    background-color: var(--lib-bg);
+    height: 220px;
+    overflow: hidden;
+}
+
+.split-illustration img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.split-content {
+    padding: 1.75rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.brand-header {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    margin-bottom: 1rem;
+}
+
+.brand-header img {
+    height: 46px;
+    width: auto;
+    border-radius: 8px;
+}
+
+/* Κάρτες περιεχομένου (Υπηρεσίες, Ωράριο, Χάρτης, Dashboard) */
+.lib-card {
+    background-color: var(--lib-surface);
+    color: var(--lib-text);
+    border: 1px solid var(--lib-border);
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(17, 24, 39, 0.04);
+    overflow: hidden;
+    --bs-card-bg: var(--lib-surface);
+    --bs-card-color: var(--lib-text);
+}
+
+.split-box .text-muted,
+.lib-card .text-muted {
+    color: var(--lib-muted) !important;
+}
+
+/* Ρόλος στο Dashboard */
+.lib-card .badge.bg-secondary,
+.split-box .badge.bg-secondary {
+    background-color: var(--lib-accent) !important;
+    color: #ffffff;
+    font-weight: 600;
+    padding: 0.45em 0.75em;
+}
+
+.card-img-custom {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+/* Τίτλοι ενοτήτων */
+.section-heading {
+    color: var(--lib-text);
+    border-left: 4px solid var(--lib-accent);
+    padding-left: 0.75rem;
+}
+
+/* Πλαίσιο διαδραστικού χάρτη Leaflet.js */
+#library-map {
+    width: 100%;
+    height: 300px;
+    border-radius: 10px;
+    border: 1px solid var(--lib-border);
+    z-index: 1;
+}
+
+/* Footer */
+.site-footer.bg-light {
+    background-color: var(--lib-surface) !important;
+    color: var(--lib-muted);
+    border-top: 1px solid var(--lib-border) !important;
+    font-size: 0.9rem;
+}
+
+.credits-details summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--lib-text);
+}
+
+.credits-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.4rem;
+}
+
+/* 2. Προσαρμογή για Tablet (768px και άνω) */
+@media (min-width: 768px) {
+    .split-content {
+        padding: 2.25rem;
+    }
+
+    .split-illustration {
+        height: 280px;
+    }
+
+    #library-map {
+        height: 360px;
+    }
+}
+
+/* 3. Προσαρμογή για Desktop (992px και άνω) */
+@media (min-width: 992px) {
+    .lib-navbar .navbar-nav {
+        margin-top: 0;
+        border-top: none;
+    }
+
+    .lib-navbar a.nav-link {
+        border-bottom: none;
+        border-radius: 6px;
+        padding: 0.35rem 0.75rem !important;
+    }
+
+    .lib-navbar a.nav-link:hover,
+    .lib-navbar a.nav-link:focus {
+        background-color: #ffffff;
+        color: var(--lib-accent) !important;
+    }
+
+    .split-box {
+        flex-direction: row;
+    }
+
+    .split-illustration {
+        flex: 0 0 45%;
+        height: auto;
+        min-height: 360px;
+    }
+
+    .split-content {
+        flex: 1;
+        padding: 2.75rem 3rem;
+    }
+
+    #library-map {
+        height: 400px;
+    }
+}
